@@ -69,7 +69,7 @@ labels.forEach((l) => {
     return (
       <div style={{ width: width, margin: "0 auto" }}>
   <h2 style={{ textAlign: "left", paddingLeft: MARGIN.left, fontSize: "20px" }}>
-      Life expectancy rises steeply with income up to about $5,000, then flattens</h2>
+      Life expectancy rises steeply with GDP per person up to approximately $5,000, then flattens</h2>
     <svg width={width} height={height}>
       <g transform={`translate(${MARGIN.left}, ${MARGIN.top})`}>
         <line
@@ -112,12 +112,12 @@ labels.forEach((l) => {
         <text x={xScale(CUTOFF) - 8} y={yScale(30)} fontSize={11} textAnchor="end">
           <tspan x={xScale(CUTOFF) - 8}>Below $5,000:</tspan>
           <tspan x={xScale(CUTOFF) - 8} dy={14}>life expectancy</tspan>
-          <tspan x={xScale(CUTOFF) - 8} dy={14}>40 to 74 years</tspan>
+          <tspan x={xScale(CUTOFF) - 8} dy={14}>39.6 to 74.2 years</tspan>
         </text>
 
         <text x={xScale(CUTOFF) + 8} y={yScale(30)} fontSize={11} textAnchor="start">
-          <tspan x={xScale(CUTOFF) + 8}>Above $5,000: 93% of countries</tspan>
-          <tspan x={xScale(CUTOFF) + 8} dy={14}>live to 70 or more</tspan>
+          <tspan x={xScale(CUTOFF) + 8}>Above $5,000: in 93% of countries</tspan>
+          <tspan x={xScale(CUTOFF) + 8} dy={14}>life expectancy is 70 or more</tspan>
         </text>
 
         <g transform={`translate(0, ${boundsHeight})`}>
