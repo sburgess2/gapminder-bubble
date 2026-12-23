@@ -6,16 +6,16 @@ import { SizeLegend, ColorLegend } from "./Legend";
 
 const MARGIN = { top: 30, right: 30, bottom: 50, left: 60 };
 const annotations = [
-  "China",
-  "India",
-  "United States",
+  "Japan",
+  "Swaziland",
+  "Norway",
   "South Africa",
   "Botswana",
-  "Japan",
-  "Costa Rica",
-  "Swaziland",
-  "Cuba",
+  "Equatorial Guinea",
+  "Gabon",
+  "Trinidad and Tobago",
 ];
+const CUTOFF = 5000;
 const width = 1000;
 const height = 600;
 
@@ -29,7 +29,7 @@ export default function App() {
   const sizeScale = scaleSqrt()
     .domain([0, max(data, d => d.pop)])
     .range([2, 20]);
-  const okabeIto = ["#F0E442", "#D55E00", "#009E73", "#0072B2", "#CC79A7"];
+  const okabeIto = ["#CC79A7", "#D55E00", "#009E73", "#0072B2", "#F0E442"];
   const continents = [...new Set(data.map(d => d.continent))];
   const colorScale = scaleOrdinal()
   .domain(continents)
@@ -62,15 +62,27 @@ forceSimulation([...bubbles, ...labels])
   .stop()
   .tick(300);
 
+labels.forEach((l) => {
+  l.x = Math.min(l.x, boundsWidth);
+});
+
     return (
       <div style={{ width: width, margin: "0 auto" }}>
   <h2 style={{ textAlign: "left", paddingLeft: MARGIN.left, fontSize: "20px" }}>
-      As a country's income increases life expectancy tends to increase untill it plateaus at approx $10,000 or A higher GDP per per person makes more of a difference to life expectancy in poorer countries </h2>
+      Life expectancy rises steeply with income up to about $5,000, then flattens</h2>
     <svg width={width} height={height}>
       <g transform={`translate(${MARGIN.left}, ${MARGIN.top})`}>
+        <line
+          x1={xScale(CUTOFF)}
+          x2={xScale(CUTOFF)}
+          y1={0}
+          y2={boundsHeight}
+          stroke="#666666"
+          strokeDasharray="4 4"
+        />
         {labels.map((l) => (
-  <line key={l.name} x1={l.ax} y1={l.ay} x2={l.x} y2={l.y} stroke="#999999" />
-))}
+          <line key={l.name} x1={l.ax} y1={l.ay} x2={l.x} y2={l.y} stroke="#999999" />
+        ))}
         {data.map((d, i) => (
           <circle
             key={i}
@@ -96,7 +108,17 @@ forceSimulation([...bubbles, ...labels])
     {l.name}
   </text>
 ))}
-        
+
+        <text x={xScale(CUTOFF) - 8} y={yScale(30)} fontSize={11} textAnchor="end">
+          <tspan x={xScale(CUTOFF) - 8}>Below $5,000:</tspan>
+          <tspan x={xScale(CUTOFF) - 8} dy={14}>life expectancy</tspan>
+          <tspan x={xScale(CUTOFF) - 8} dy={14}>40 to 74 years</tspan>
+        </text>
+
+        <text x={xScale(CUTOFF) + 8} y={yScale(30)} fontSize={11} textAnchor="start">
+          <tspan x={xScale(CUTOFF) + 8}>Above $5,000: 93% of countries</tspan>
+          <tspan x={xScale(CUTOFF) + 8} dy={14}>live to 70 or more</tspan>
+        </text>
 
         <g transform={`translate(0, ${boundsHeight})`}>
           <AxisTop
